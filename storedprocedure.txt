@@ -1,0 +1,120 @@
+🧩 What is a Stored Procedure?
+
+A stored procedure is a named block of PL/SQL code that performs a specific task and is stored permanently in the database.
+
+You can create it once, and then run (call) it anytime — just like a function in other programming languages.
+
+🧠 Why Use a Stored Procedure?
+
+✅ Reusable — you write once, use many times.
+✅ Secure — only procedure access is given, not direct table access.
+✅ Fast — stored (precompiled) in the database, so it executes quickly.
+✅ Modular — keeps your code organized.
+
+🪄 Structure of a Stored Procedure
+CREATE OR REPLACE PROCEDURE procedure_name
+(
+  parameter1 [IN | OUT | IN OUT] datatype,
+  parameter2 [IN | OUT | IN OUT] datatype
+)
+IS
+  -- Declarations
+BEGIN
+  -- Executable statements
+EXCEPTION
+  -- Exception handling (optional)
+END procedure_name;
+/
+
+📘 Types of Parameters
+Parameter Type	Description
+IN	Input value passed to the procedure (default).
+OUT	Returns a value from the procedure.
+IN OUT	Can be used both to send and receive a value.
+🧮 Example 1: Simple Stored Procedure (No Parameters)
+CREATE OR REPLACE PROCEDURE greet_user
+IS
+BEGIN
+  DBMS_OUTPUT.PUT_LINE('Hello! Welcome to PL/SQL Procedures.');
+END;
+/
+
+🔹 To run it:
+SET SERVEROUTPUT ON;
+EXEC greet_user;
+
+
+🖥️ Output:
+
+Hello! Welcome to PL/SQL Procedures.
+
+🧮 Example 2: Procedure with IN Parameter
+CREATE OR REPLACE PROCEDURE greet_by_name(p_name IN VARCHAR2)
+IS
+BEGIN
+  DBMS_OUTPUT.PUT_LINE('Hello, ' || p_name || '! Welcome!');
+END;
+/
+
+🔹 To run it:
+SET SERVEROUTPUT ON;
+EXEC greet_by_name('Tanushri');
+
+
+🖥️ Output:
+
+Hello, Tanushri! Welcome!
+
+🧮 Example 3: Procedure with OUT Parameter
+CREATE OR REPLACE PROCEDURE square_num(p_num IN NUMBER, p_result OUT NUMBER)
+IS
+BEGIN
+  p_result := p_num * p_num;
+END;
+/
+
+🔹 To call it:
+SET SERVEROUTPUT ON;
+DECLARE
+  x NUMBER := 5;
+  y NUMBER;
+BEGIN
+  square_num(x, y);
+  DBMS_OUTPUT.PUT_LINE('Square of ' || x || ' is ' || y);
+END;
+/
+
+
+🖥️ Output:
+
+Square of 5 is 25
+
+🧮 Example 4: Procedure with IN OUT Parameter
+CREATE OR REPLACE PROCEDURE double_num(p_num IN OUT NUMBER)
+IS
+BEGIN
+  p_num := p_num * 2;
+END;
+/
+
+🔹 To run it:
+SET SERVEROUTPUT ON;
+DECLARE
+  n NUMBER := 10;
+BEGIN
+  double_num(n);
+  DBMS_OUTPUT.PUT_LINE('After doubling: ' || n);
+END;
+/
+
+
+🖥️ Output:
+
+After doubling: 20
+
+⚙️ Managing Stored Procedures
+Command	Purpose
+CREATE OR REPLACE PROCEDURE ...	Create or modify a procedure
+SHOW ERRORS	Display compilation errors
+DROP PROCEDURE procedure_name;	Delete a procedure
+EXEC procedure_name;	Execute a procedure (no OUT parameter)

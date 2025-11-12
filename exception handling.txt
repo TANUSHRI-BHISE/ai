@@ -1,0 +1,107 @@
+⚡ Exception Handling in PL/SQL
+🧩 Definition
+
+An exception is an error that occurs during the execution of a PL/SQL block.
+
+When an error occurs, PL/SQL stops normal execution and jumps to the EXCEPTION block.
+
+🧠 Structure of a PL/SQL Block with Exception Handling
+DECLARE
+  -- Variable declarations
+BEGIN
+  -- Executable statements
+EXCEPTION
+  -- Exception handling statements
+END;
+/
+
+📘 Types of Exceptions
+Type	                                        Description	                                               Example
+Predefined Exceptions	                    Built-in exceptions already defined by Oracle	NO_DATA_FOUND, ZERO_DIVIDE, TOO_MANY_ROWS
+Non-Predefined Exceptions	        Known Oracle errors but not automatically defined	You must declare them using PRAGMA EXCEPTION_INIT
+User-Defined Exceptions	                               Defined by you in code	                Example: e_low_marks EXCEPTION;
+🔹 1. Predefined Exception Example
+
+Let’s see a simple one 👇
+
+SET SERVEROUTPUT ON;
+
+DECLARE
+  v_marks NUMBER;
+BEGIN
+  SELECT marks INTO v_marks
+  FROM students
+  WHERE roll_no = 10;
+
+  DBMS_OUTPUT.PUT_LINE('Marks: ' || v_marks);
+
+EXCEPTION
+  WHEN NO_DATA_FOUND THEN
+    DBMS_OUTPUT.PUT_LINE('❌ No student found with that roll number.');
+  WHEN TOO_MANY_ROWS THEN
+    DBMS_OUTPUT.PUT_LINE('⚠️ More than one student found.');
+END;
+/
+
+
+✅ Explanation:
+
+If roll_no = 10 does not exist → NO_DATA_FOUND is raised.
+
+If query returns multiple rows → TOO_MANY_ROWS is raised.
+
+Otherwise, prints the marks.
+
+🔹 2. User-Defined Exception Example
+
+You can create your own exception for custom logic 👇
+
+SET SERVEROUTPUT ON;
+
+DECLARE
+  v_marks NUMBER := 25;
+  e_fail EXCEPTION;
+BEGIN
+  IF v_marks < 35 THEN
+    RAISE e_fail;   -- manually raise exception
+  ELSE
+    DBMS_OUTPUT.PUT_LINE('✅ Student Passed!');
+  END IF;
+
+EXCEPTION
+  WHEN e_fail THEN
+    DBMS_OUTPUT.PUT_LINE('❌ Student Failed! Marks below passing.');
+END;
+/
+
+
+✅ Explanation:
+
+We defined our own exception e_fail.
+
+It is raised manually using RAISE.
+
+The EXCEPTION block catches it and prints a message.
+
+🔹 3. Catch-All Exception (OTHERS)
+
+To catch any unexpected errors:
+
+EXCEPTION
+  WHEN OTHERS THEN
+    DBMS_OUTPUT.PUT_LINE('⚠️ Some unexpected error occurred.');
+
+⚙️ Common Predefined Exceptions
+Exception	When it Occurs
+NO_DATA_FOUND	SELECT INTO returns no rows
+TOO_MANY_ROWS	SELECT INTO returns more than one row
+ZERO_DIVIDE	Division by zero
+INVALID_NUMBER	Invalid number conversion
+VALUE_ERROR	Data type mismatch
+OTHERS	Any other unhandled error
+✅ Summary
+Keyword	Purpose
+EXCEPTION	Starts exception handling section
+WHEN	Used to specify the exception
+RAISE	Manually raise an exception
+OTHERS	Handles any exception not listed

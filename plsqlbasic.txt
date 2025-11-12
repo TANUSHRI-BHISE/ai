@@ -1,0 +1,240 @@
+
+
+
+
+
+🪄 1️⃣ IF...THEN
+
+👉 Used when you want to do something only if a condition is true.
+
+SET SERVEROUTPUT ON;
+
+DECLARE
+  num NUMBER := 10;
+BEGIN
+  IF num > 5 THEN
+    DBMS_OUTPUT.PUT_LINE('Number is greater than 5');
+  END IF;
+END;
+/
+//normal code
+SET SERVEROUTPUT ON;
+
+DECLARE
+  v_name VARCHAR2(50);
+BEGIN
+  v_name := '&Enter_Name';  -- Prompts user for input
+  DBMS_OUTPUT.PUT_LINE('Hello, ' || v_name || '!');
+END;
+/
+
+🖥️ Output:
+
+Number is greater than 5
+
+🪄 2️⃣ IF...THEN...ELSE
+
+👉 Used when you have two possibilities.
+
+SET SERVEROUTPUT ON;
+
+DECLARE
+  num NUMBER := 3;
+BEGIN
+  IF num > 5 THEN
+    DBMS_OUTPUT.PUT_LINE('Number is greater than 5');
+  ELSE
+    DBMS_OUTPUT.PUT_LINE('Number is 5 or less');
+  END IF;
+END;
+/
+
+
+🖥️ Output:
+
+Number is 5 or less
+
+🪄 3️⃣ IF...THEN...ELSIF...ELSE
+
+👉 Used when you have more than two conditions.
+
+SET SERVEROUTPUT ON;
+
+DECLARE
+  marks NUMBER := 75;
+BEGIN
+  IF marks >= 90 THEN
+    DBMS_OUTPUT.PUT_LINE('Grade: A+');
+  ELSIF marks >= 75 THEN
+    DBMS_OUTPUT.PUT_LINE('Grade: A');
+  ELSIF marks >= 60 THEN
+    DBMS_OUTPUT.PUT_LINE('Grade: B');
+  ELSE
+    DBMS_OUTPUT.PUT_LINE('Grade: C');
+  END IF;
+END;
+/
+
+
+🖥️ Output:
+
+Grade: A
+
+🪄 4️⃣ CASE Statement
+
+👉 Similar to switch-case in other languages.
+Cleaner and more readable when you have many conditions.
+
+SET SERVEROUTPUT ON;
+
+DECLARE
+  day_num NUMBER := 3;
+BEGIN
+  CASE day_num
+    WHEN 1 THEN DBMS_OUTPUT.PUT_LINE('Monday');
+    WHEN 2 THEN DBMS_OUTPUT.PUT_LINE('Tuesday');
+    WHEN 3 THEN DBMS_OUTPUT.PUT_LINE('Wednesday');
+    WHEN 4 THEN DBMS_OUTPUT.PUT_LINE('Thursday');
+    WHEN 5 THEN DBMS_OUTPUT.PUT_LINE('Friday');
+    ELSE DBMS_OUTPUT.PUT_LINE('Weekend');
+  END CASE;
+END;
+/
+
+
+🖥️ Output:
+
+Wednesday
+
+💡 Key Rules to Remember
+
+Every IF must end with an END IF;
+
+You can nest IF statements inside another IF.
+
+Conditions use standard comparison operators:
+
+=, >, <, >=, <=, <> (not equal)
+
+Logical operators: AND, OR, NOT.
+
+🧮 Example with User Input
+SET SERVEROUTPUT ON;
+
+DECLARE
+  marks NUMBER := &Enter_Marks;
+BEGIN
+  IF marks >= 90 THEN
+    DBMS_OUTPUT.PUT_LINE('Excellent');
+  ELSIF marks >= 75 THEN
+    DBMS_OUTPUT.PUT_LINE('Very Good');
+  ELSIF marks >= 50 THEN
+    DBMS_OUTPUT.PUT_LINE('Pass');
+  ELSE
+    DBMS_OUTPUT.PUT_LINE('Fail');
+  END IF;
+END;
+/
+-------------------------------------------//---------------------------------------------------
+🧠 Types of Loops in PL/SQL
+Type	Description	Example Use
+Simple LOOP	Repeats until you manually exit using EXIT	Basic repeated execution
+WHILE LOOP	Runs while a condition is true	Condition checked before each iteration
+FOR LOOP	Runs for a fixed number of iterations	Best for counting or iterating a range
+🪄 1️⃣ Simple LOOP
+
+👉 Runs continuously until you explicitly exit the loop using EXIT or EXIT WHEN.
+
+SET SERVEROUTPUT ON;
+
+DECLARE
+  i NUMBER := 1;
+BEGIN
+  LOOP
+    DBMS_OUTPUT.PUT_LINE('Value of i = ' || i);
+    i := i + 1;
+
+    EXIT WHEN i > 5;  -- stop when i > 5
+  END LOOP;
+END;
+/
+
+
+🖥️ Output:
+
+Value of i = 1
+Value of i = 2
+Value of i = 3
+Value of i = 4
+Value of i = 5
+
+🪄 2️⃣ WHILE LOOP
+
+👉 Checks the condition before each iteration.
+If the condition is false initially, the loop doesn’t execute at all.
+
+SET SERVEROUTPUT ON;
+
+DECLARE
+  i NUMBER := 1;
+BEGIN
+  WHILE i <= 5 LOOP
+    DBMS_OUTPUT.PUT_LINE('Value of i = ' || i);
+    i := i + 1;
+  END LOOP;
+END;
+/
+
+
+🖥️ Output:
+
+Value of i = 1
+Value of i = 2
+Value of i = 3
+Value of i = 4
+Value of i = 5
+
+🪄 3️⃣ FOR LOOP
+
+👉 Easiest to use — you don’t need to initialize or increment manually.
+Oracle handles start, end, and step automatically.
+
+SET SERVEROUTPUT ON;
+
+BEGIN
+  FOR i IN 1..5 LOOP
+    DBMS_OUTPUT.PUT_LINE('Value of i = ' || i);
+  END LOOP;
+END;
+/
+
+
+🖥️ Output:
+
+Value of i = 1
+Value of i = 2
+Value of i = 3
+Value of i = 4
+Value of i = 5
+
+🔁 4️⃣ REVERSE FOR LOOP
+
+👉 Runs backward (from high to low).
+
+SET SERVEROUTPUT ON;
+
+BEGIN
+  FOR i IN REVERSE 1..5 LOOP
+    DBMS_OUTPUT.PUT_LINE('Value of i = ' || i);
+  END LOOP;
+END;
+/
+
+
+🖥️ Output:
+
+Value of i = 5
+Value of i = 4
+Value of i = 3
+Value of i = 2
+Value of i = 1

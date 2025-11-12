@@ -1,0 +1,161 @@
+🧩 What is a Cursor?
+
+A cursor is like a pointer or iterator that helps you retrieve and process rows returned by a SQL query one at a time.
+
+When you run a SELECT statement inside PL/SQL that returns multiple rows —
+you need a cursor to handle those rows one by one.
+
+🧠 Why Do We Need Cursors?
+
+In PL/SQL:
+
+SQL statements can return multiple rows.
+
+But PL/SQL variables can store only one row at a time.
+👉 That’s why cursors act as a bridge between SQL and PL/SQL.
+
+🪄 Types of Cursors in PL/SQL
+Type	Description	Declared By User?	Example
+Implicit Cursor	Automatically created by Oracle when a SQL statement (like SELECT INTO, INSERT, UPDATE, DELETE) is executed.	❌ No	When you use SELECT INTO, Oracle uses it internally.
+Explicit Cursor	Created manually by the programmer to handle queries returning multiple rows.	✅ Yes	You declare, open, fetch, and close it manually.
+
+---------------------------//--------------------------------------------------
+🧩 Step-by-Step Example — Implicit Cursor
+🪜 Step 1: Create a Table
+CREATE TABLE students (
+  roll_no NUMBER PRIMARY KEY,
+  name VARCHAR2(50),
+  marks NUMBER
+);
+
+
+✅ This creates a table named students.
+
+🪜 Step 2: Insert Sample Records
+INSERT INTO students VALUES (1, 'Tanushri', 85);
+INSERT INTO students VALUES (2, 'Riya', 90);
+INSERT INTO students VALUES (3, 'Aarav', 78);
+
+COMMIT;
+
+
+✅ This stores some data inside the table.
+
+🪜 Step 3: Use Implicit Cursor in PL/SQL
+
+Now we’ll fetch and display details of one specific student.
+
+SET SERVEROUTPUT ON;
+
+DECLARE
+  v_name  students.name%TYPE;
+  v_marks students.marks%TYPE;
+BEGIN
+  -- Implicit cursor is automatically created here
+  SELECT name, marks
+  INTO v_name, v_marks
+  FROM students
+  WHERE roll_no = 2;
+
+  DBMS_OUTPUT.PUT_LINE('Name: ' || v_name || ', Marks: ' || v_marks);
+END;
+/
+
+🧠 Explanation:
+Line	What it Does
+SELECT ... INTO ...	Executes a SQL query — Oracle automatically creates an implicit cursor for it.
+v_name, v_marks	Variables to hold the selected row’s data.
+DBMS_OUTPUT.PUT_LINE	Displays the output on screen.
+No OPEN, FETCH, or CLOSE	Because Oracle handles all that automatically.
+🖥️ Output:
+Name: Riya, Marks: 90
+---------------------------------------//---------------------------------------
+🧩 What is an Explicit Cursor?
+
+An explicit cursor is a user-defined cursor that allows you to handle multiple rows returned by a query — one at a time.
+
+Unlike implicit cursors, you must manually declare, open, fetch, and close it.
+
+🪜 Step-by-Step Example — Explicit Cursor
+🪄 Step 1: Create a Table
+CREATE TABLE students (
+  roll_no NUMBER PRIMARY KEY,
+  name VARCHAR2(50),
+  marks NUMBER
+);
+
+
+✅ Creates the students table.
+
+🪄 Step 2: Insert Sample Data
+INSERT INTO students VALUES (1, 'Tanushri', 85);
+INSERT INTO students VALUES (2, 'Riya', 90);
+INSERT INTO students VALUES (3, 'Aarav', 78);
+INSERT INTO students VALUES (4, 'Neha', 88);
+
+COMMIT;
+
+
+✅ Adds some records to the table.
+
+🪄 Step 3: Use an Explicit Cursor in PL/SQL
+
+Now let’s use a cursor to retrieve and display all rows one by one.
+
+SET SERVEROUTPUT ON;
+
+DECLARE
+  -- Step 1: Declare variables
+  v_roll students.roll_no%TYPE;
+  v_name students.name%TYPE;
+  v_marks students.marks%TYPE;
+
+  -- Step 2: Declare cursor
+  CURSOR c_students IS
+    SELECT roll_no, name, marks FROM students;
+BEGIN
+  -- Step 3: Open cursor
+  OPEN c_students;
+
+  LOOP
+    -- Step 4: Fetch data into variables
+    FETCH c_students INTO v_roll, v_name, v_marks;
+
+    -- Step 5: Exit when no more rows
+    EXIT WHEN c_students%NOTFOUND;
+
+    -- Step 6: Display each row
+    DBMS_OUTPUT.PUT_LINE('Roll No: ' || v_roll ||
+                         ', Name: ' || v_name ||
+                         ', Marks: ' || v_marks);
+  END LOOP;
+
+  -- Step 7: Close cursor
+  CLOSE c_students;
+END;
+/
+
+🧠 Explanation
+Step	Command	Description
+1	CURSOR c_students IS ...	Declares the cursor and defines the query
+2	OPEN c_students;	Executes the query and stores the result set
+3	FETCH c_students INTO ...;	Retrieves one row at a time
+4	EXIT WHEN c_students%NOTFOUND;	Stops when there are no more rows
+5	CLOSE c_students;	Releases cursor memory
+🖥️ Output:
+Roll No: 1, Name: Tanushri, Marks: 85
+Roll No: 2, Name: Riya, Marks: 90
+Roll No: 3, Name: Aarav, Marks: 78
+Roll No: 4, Name: Neha, Marks: 88
+
+🧾 Cursor Attributes (you can use them inside your loop)
+Attribute	Meaning
+%FOUND	TRUE if the last fetch returned a row
+%NOTFOUND	TRUE if no row was fetched
+%ROWCOUNT	Number of rows fetched so far
+%ISOPEN	TRUE if the cursor is open
+------------------------------------//----------------------------------------------------------
+💡 Here’s the clear difference:
+Cursor Type	                            Created By	                      Can Fetch	                                      Used When	Example
+Implicit Cursor	                        Automatically by Oracle    Only 1 row You use SELECT ... INTO	                Fetching details of one student
+Explicit Cursor	                      Declared by the programmer	✅ Multiple rows (one by one)	                You need to process several rows	Displaying all student records

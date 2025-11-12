@@ -1,0 +1,126 @@
+-- 1. Create database and use it
+CREATE DATABASE student_db;
+USE student_db;
+
+-- 2. Create Department table
+CREATE TABLE Department (
+    Dept_ID INT PRIMARY KEY,
+    Dept_Name VARCHAR(50) UNIQUE
+);
+
+-- 3. Create Student table
+CREATE TABLE Student (
+    Roll_No INT AUTO_INCREMENT PRIMARY KEY,
+    Name VARCHAR(50) NOT NULL,
+    Gender CHAR(1),
+    DOB DATE,
+    Dept_ID INT,
+    Email VARCHAR(50) UNIQUE,
+    FOREIGN KEY (Dept_ID) REFERENCES Department(Dept_ID)
+);
+
+-- 4. Create Subject table
+CREATE TABLE Subject (
+    Sub_ID INT PRIMARY KEY,
+    Sub_Name VARCHAR(50),
+    Dept_ID INT,
+    Credits INT CHECK (Credits > 0),
+    FOREIGN KEY (Dept_ID) REFERENCES Department(Dept_ID)
+);
+
+-- 5. Create Marks table
+CREATE TABLE Marks (
+    Roll_No INT,
+    Sub_ID INT,
+    Marks_Obtained INT CHECK (Marks_Obtained BETWEEN 0 AND 100),
+    PRIMARY KEY (Roll_No, Sub_ID),
+    FOREIGN KEY (Roll_No) REFERENCES Student(Roll_No),
+    FOREIGN KEY (Sub_ID) REFERENCES Subject(Sub_ID)
+);
+
+-- 6. Insert into Department
+INSERT INTO Department (Dept_ID, Dept_Name) VALUES
+(1, 'Computer Engineering'),
+(2, 'AI & Data Science');
+
+-- 7. Insert into Student
+INSERT INTO Student (Name, Gender, DOB, Dept_ID, Email) VALUES
+('Tanushri', 'F', '2004-08-15', 2, 'tanushri@example.com'),
+('Rohan', 'M', '2003-12-20', 1, 'rohan@example.com'),
+('Sneha', 'F', '2004-03-10', 2, 'sneha@example.com'),
+('Amit', 'M', '2004-05-25', 1, 'amit@example.com');
+
+-- 8. Insert into Subject
+INSERT INTO Subject (Sub_ID, Sub_Name, Dept_ID, Credits) VALUES
+(1, 'DBMS', 2, 4),
+(2, 'AI', 2, 3),
+(3, 'OS', 1, 3),
+(4, 'CN', 1, 3);
+
+-- 9. Insert into Marks
+INSERT INTO Marks (Roll_No, Sub_ID, Marks_Obtained) VALUES
+(1, 1, 88),
+(1, 2, 91),
+(2, 3, 75),
+(3, 1, 95),
+(3, 2, 89),
+(4, 3, 80),
+(4, 4, 70);
+
+
+-- 10. Verify Students
+SELECT * FROM Student;
+
+-- 11. Verify Departments
+SELECT * FROM Department;
+
+-- 12. Verify Subjects
+SELECT * FROM Subject;
+
+-- 13. Verify Marks
+SELECT * FROM Marks;
+
+-- 14. Show secure_file_priv path
+SHOW VARIABLES LIKE 'secure_file_priv';
+
+-- 15. Export Student table to CSV (adjust path according to secure_file_priv)
+SELECT * FROM Student
+INTO OUTFILE 'C:/ProgramData/MySQL/MySQL Server 8.0/Uploads/student.csv'
+FIELDS TERMINATED BY ','
+ENCLOSED BY '"'
+LINES TERMINATED BY '\n';
+
+-- 16. Create student_copy with same structure
+CREATE TABLE student_copy LIKE Student;
+
+-- 17. Load data from CSV into student_copy (adjust path)
+LOAD DATA INFILE 'C:/ProgramData/MySQL/MySQL Server 8.0/Uploads/student.csv'
+INTO TABLE student_copy
+FIELDS TERMINATED BY ','
+ENCLOSED BY '"'
+LINES TERMINATED BY '\n';
+
+-- 18. Verify import
+SELECT * FROM student_copy;
+
+-- 19. Export as TXT (tab separated)
+SELECT * FROM Student
+INTO OUTFILE 'C:/ProgramData/MySQL/MySQL Server 8.0/Uploads/student.txt'
+FIELDS TERMINATED BY '\t'
+LINES TERMINATED BY '\n';
+
+
+-- 20. Load TXT (tab delimited) into student_txt_copy
+CREATE TABLE student_txt_copy LIKE Student;
+
+LOAD DATA INFILE 'C:/ProgramData/MySQL/MySQL Server 8.0/Uploads/student.txt'
+INTO TABLE student_txt_copy
+FIELDS TERMINATED BY '\t'
+LINES TERMINATED BY '\n';
+
+
+
+
+
+
+

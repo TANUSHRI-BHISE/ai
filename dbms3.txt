@@ -1,0 +1,43 @@
+// 1. Use or Create Database
+use studentDB
+
+// 2. Create Collection & Insert Documents (CREATE)
+db.students.insertMany([
+  { _id: 1, name: "Tanushri", age: 20, course: "AI & DS", marks: 85 },
+  { _id: 2, name: "Riya", age: 19, course: "Computer", marks: 78 },
+  { _id: 3, name: "Amit", age: 21, course: "Mechanical", marks: 90 },
+  { _id: 4, name: "Meera", age: 22, course: "AI & DS", marks: 88 }
+])
+
+// 3. Display All Documents (READ)
+db.students.find().pretty()
+
+// 4. Logical Operators
+db.students.find({ $and: [ { marks: { $gt: 80 } }, { course: "AI & DS" } ] })
+db.students.find({ $or: [ { marks: { $lt: 80 } }, { course: "Computer" } ] })
+
+// 5. Update Data (UPDATE)
+db.students.updateMany(
+  { course: "AI & DS" },
+  { $inc: { marks: 5 } }
+)
+
+// 6. Display Updated Data
+db.students.find().pretty()
+
+// 7. Delete Data (DELETE)
+db.students.deleteMany({ marks: { $lt: 80 } })
+
+// 8. Save or Replace a Document (SAVE method)
+db.students.save({ _id: 5, name: "Khushi", age: 20, course: "AI & DS", marks: 92 })
+
+// 9. Extra Queries
+db.students.findOne({ name: "Tanushri" })         
+db.students.countDocuments()                      
+db.students.find().sort({ marks: -1 })            
+
+// 10. Export Data (Run in CMD, not mongosh)
+// mongoexport --db studentDB --collection students --out students.json
+
+// 11. Import Data (Run in CMD, not mongosh)
+// mongoimport --db studentDB --collection students --file students.json

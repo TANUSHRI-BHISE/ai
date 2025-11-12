@@ -1,0 +1,59 @@
+1)CREATE TABLE Department (
+    dept_id INT PRIMARY KEY AUTO_INCREMENT,
+    dept_name VARCHAR(50) UNIQUE
+);
+
+CREATE TABLE Student (
+    student_id INT PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR(50) NOT NULL,
+    age INT CHECK(age > 15),
+    dept_id INT,
+    marks INT DEFAULT 0,
+    FOREIGN KEY (dept_id) REFERENCES Department(dept_id)
+);
+
+INSERT INTO Department (dept_name)
+VALUES ('AI & DS'), ('Computer'), ('Mechanical');
+
+INSERT INTO Student (name, age, dept_id, marks)
+VALUES 
+('Amit', 19, 1, 75),
+('Riya', 18, 2, 55),
+('Tanushri', 20, 1, 85),
+('Meera', 21, 3, 45),
+('Arjun', 22, 1, 90);
+
+SELECT * FROM Student;
+
+SELECT * FROM Department;
+
+CREATE VIEW student_view AS
+SELECT name, marks
+FROM Student
+WHERE marks > 60;
+
+SELECT * FROM student_view;
+
+CREATE INDEX idx_marks ON Student(marks);
+
+CREATE VIEW stud AS SELECT * FROM Student;
+
+SELECT * FROM stud;
+
+SELECT name, marks FROM Student WHERE marks > 60;
+
+SELECT AVG(marks) AS avg_marks FROM Student;
+
+UPDATE Student SET marks = marks + 5 WHERE dept_id = 1;
+
+DELETE FROM Student WHERE marks < 50;
+
+SELECT name FROM Student WHERE marks BETWEEN 60 AND 90;
+
+SELECT name FROM Student WHERE dept_id IN (1, 2);
+
+SELECT name FROM Student
+UNION
+SELECT dept_name FROM Department;
+
+SELECT COUNT(marks) AS total_students FROM Student;
